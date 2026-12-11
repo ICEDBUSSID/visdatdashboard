@@ -48,8 +48,7 @@ st.set_page_config(
 
 if "dark_mode" not in st.session_state:
     st.session_state["dark_mode"] = False
-if "visual_fx" not in st.session_state:
-    st.session_state["visual_fx"] = "Penuh"
+st.session_state["visual_fx"] = "Penuh"
 
 # 2. Muat tema & desain UdaraKu-inspired (light/dark via session_state)
 load_global_css()
@@ -116,12 +115,6 @@ with st.sidebar:
             "Mode Gelap",
             key="dark_mode",
             help="Beralih antara tampilan terang (langit biru lembut) dan mode gelap (deep teal).",
-        )
-        st.select_slider(
-            "Efek Visual",
-            options=["Mati", "Ringan", "Penuh"],
-            key="visual_fx",
-            help="Penuh: semua animasi & partikel · Ringan: orb & gradient saja · Mati: statis.",
         )
 
     st.markdown(

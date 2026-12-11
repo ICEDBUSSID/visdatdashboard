@@ -54,12 +54,7 @@ def is_dark_mode() -> bool:
 
 
 def get_visual_fx() -> str:
-    """Mengembalikan level efek visual: 'full', 'lite', atau 'off'."""
-    val = str(st.session_state.get("visual_fx", "Penuh")).strip().lower()
-    if val in {"ringan", "lite"}:
-        return "lite"
-    if val in {"mati", "off"}:
-        return "off"
+    """Selalu mengaktifkan efek visual Penuh secara default."""
     return "full"
 
 
@@ -70,46 +65,76 @@ def _read_css_cached(css_path_str: str) -> str:
 
 
 def _render_background_layers(fx_mode: str) -> None:
-    """Merender lapisan background beranimasi (orb, grid, ECG, jaringan neuron CSS/SVG)."""
-    if fx_mode == "off":
-        return
-
+    """Merender lapisan background beranimasi yang ramai, berlapis, & tetap nyaman di mata."""
     ecg_svg = (
         '<svg class="ss-bg-ecg {pos}" viewBox="0 0 1200 54" preserveAspectRatio="none" fill="none">'
         '<path d="M0 28 H220 L240 10 L256 44 L272 16 L284 28 H560 L578 12 L594 42 L610 18 L622 28 '
         'H900 L918 9 L934 45 L950 15 L962 28 H1200" '
-        'stroke="{stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        'stroke="{stroke}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'
         "</svg>"
     )
-    ecg_color = "rgba(0, 229, 195, 0.52)" if is_dark_mode() else "rgba(6, 182, 212, 0.45)"
+    dark = is_dark_mode()
+    ecg_color = "rgba(0, 229, 195, 0.58)" if dark else "rgba(6, 182, 212, 0.50)"
+    aurora_op = "0.34" if dark else "0.24"
+
+    aurora_svg = f"""
+    <svg class="ss-bg-aurora" viewBox="0 0 1440 420" preserveAspectRatio="none" fill="none" style="opacity:{aurora_op};">
+      <defs>
+        <linearGradient id="ssAur1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#14B8A6" stop-opacity="0"/>
+          <stop offset="28%" stop-color="#06B6D4" stop-opacity="0.55"/>
+          <stop offset="55%" stop-color="#6366F1" stop-opacity="0.50"/>
+          <stop offset="82%" stop-color="#EC4899" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="ss-aurora-wave" d="M-80 180 C 260 60, 520 290, 820 150 C 1080 30, 1280 220, 1520 120" stroke="url(#ssAur1)" stroke-width="56" stroke-linecap="round"/>
+      <path class="ss-aurora-wave-2" d="M-60 280 C 300 360, 620 140, 940 260 C 1180 340, 1340 160, 1520 240" stroke="url(#ssAur1)" stroke-width="38" stroke-linecap="round"/>
+    </svg>
+    """
 
     neurons_svg = """
-    <svg class="ss-bg-neurons" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none">
-      <g stroke="rgba(20,184,166,0.22)" stroke-width="1">
-        <line x1="120" y1="140" x2="310" y2="220"/>
-        <line x1="310" y1="220" x2="520" y2="120"/>
-        <line x1="520" y1="120" x2="760" y2="260"/>
-        <line x1="760" y1="260" x2="1040" y2="160"/>
-        <line x1="1040" y1="160" x2="1290" y2="250"/>
-        <line x1="180" y1="540" x2="410" y2="620"/>
-        <line x1="410" y1="620" x2="680" y2="510"/>
-        <line x1="680" y1="510" x2="960" y2="640"/>
-        <line x1="960" y1="640" x2="1240" y2="520"/>
-        <line x1="310" y1="220" x2="410" y2="620" stroke-dasharray="4 6"/>
-        <line x1="760" y1="260" x2="680" y2="510" stroke-dasharray="4 6"/>
+    <svg class="ss-bg-neurons" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g stroke="rgba(20,184,166,0.28)" stroke-width="1.2">
+        <line class="ss-flow-line" x1="90" y1="130" x2="290" y2="210"/>
+        <line class="ss-flow-line" x1="290" y1="210" x2="520" y2="110"/>
+        <line class="ss-flow-line" x1="520" y1="110" x2="770" y2="250"/>
+        <line class="ss-flow-line" x1="770" y1="250" x2="1040" y2="150"/>
+        <line class="ss-flow-line" x1="1040" y1="150" x2="1320" y2="240"/>
+        <line class="ss-flow-line" x1="150" y1="540" x2="400" y2="630"/>
+        <line class="ss-flow-line" x1="400" y1="630" x2="680" y2="500"/>
+        <line class="ss-flow-line" x1="680" y1="500" x2="970" y2="640"/>
+        <line class="ss-flow-line" x1="970" y1="640" x2="1270" y2="510"/>
+        <line class="ss-flow-line" x1="290" y1="210" x2="400" y2="630" stroke="rgba(99,102,241,0.22)"/>
+        <line class="ss-flow-line" x1="770" y1="250" x2="680" y2="500" stroke="rgba(6,182,212,0.24)"/>
+        <line class="ss-flow-line" x1="1040" y1="150" x2="970" y2="640" stroke="rgba(236,72,153,0.18)"/>
       </g>
+      <!-- Cincin orbit & heksagon bio-medis mengambang -->
+      <g stroke="rgba(6,182,212,0.24)" stroke-width="1.3">
+        <circle class="ss-orbit-spin" cx="240" cy="360" r="34" stroke-dasharray="10 8"/>
+        <circle class="ss-orbit-spin-rev" cx="1190" cy="350" r="42" stroke-dasharray="12 8" stroke="rgba(139,92,246,0.24)"/>
+        <polygon class="ss-hex-float" points="860,92 878,102 878,122 860,132 842,122 842,102" stroke="rgba(20,184,166,0.32)"/>
+        <polygon class="ss-hex-float" points="540,700 556,710 556,728 540,738 524,728 524,710" stroke="rgba(236,72,153,0.28)"/>
+      </g>
+      <!-- Simbol plus medis halus -->
+      <g stroke="rgba(20,184,166,0.34)" stroke-width="2" stroke-linecap="round">
+        <path class="ss-neuron-dot" d="M160 290 v12 M154 296 h12"/>
+        <path class="ss-neuron-dot-2" d="M1280 650 v12 M1274 656 h12" stroke="rgba(56,189,248,0.38)"/>
+        <path class="ss-neuron-dot" d="M710 740 v10 M705 745 h10" stroke="rgba(139,92,246,0.36)"/>
+      </g>
+      <!-- Titik simpul bercahaya -->
       <g fill="#14B8A6">
-        <circle class="ss-neuron-dot" cx="120" cy="140" r="3.5"/>
-        <circle class="ss-neuron-dot-2" cx="310" cy="220" r="4.5" fill="#06B6D4"/>
-        <circle class="ss-neuron-dot" cx="520" cy="120" r="3.5" fill="#6366F1"/>
-        <circle class="ss-neuron-dot-2" cx="760" cy="260" r="4" fill="#00E5C3"/>
-        <circle class="ss-neuron-dot" cx="1040" cy="160" r="4.5" fill="#38BDF8"/>
-        <circle class="ss-neuron-dot-2" cx="1290" cy="250" r="3.5" fill="#8B5CF6"/>
-        <circle class="ss-neuron-dot" cx="180" cy="540" r="3.5" fill="#06B6D4"/>
-        <circle class="ss-neuron-dot-2" cx="410" cy="620" r="4" fill="#14B8A6"/>
-        <circle class="ss-neuron-dot" cx="680" cy="510" r="4.5" fill="#6366F1"/>
-        <circle class="ss-neuron-dot-2" cx="960" cy="640" r="3.5" fill="#EC4899"/>
-        <circle class="ss-neuron-dot" cx="1240" cy="520" r="4" fill="#00E5C3"/>
+        <circle class="ss-neuron-dot" cx="90" cy="130" r="4"/>
+        <circle class="ss-neuron-dot-2" cx="290" cy="210" r="5" fill="#06B6D4"/>
+        <circle class="ss-neuron-dot" cx="520" cy="110" r="4" fill="#6366F1"/>
+        <circle class="ss-neuron-dot-2" cx="770" cy="250" r="5" fill="#00E5C3"/>
+        <circle class="ss-neuron-dot" cx="1040" cy="150" r="5" fill="#38BDF8"/>
+        <circle class="ss-neuron-dot-2" cx="1320" cy="240" r="4" fill="#8B5CF6"/>
+        <circle class="ss-neuron-dot" cx="150" cy="540" r="4" fill="#06B6D4"/>
+        <circle class="ss-neuron-dot-2" cx="400" cy="630" r="4.5" fill="#14B8A6"/>
+        <circle class="ss-neuron-dot" cx="680" cy="500" r="5" fill="#6366F1"/>
+        <circle class="ss-neuron-dot-2" cx="970" cy="640" r="4" fill="#EC4899"/>
+        <circle class="ss-neuron-dot" cx="1270" cy="510" r="4.5" fill="#00E5C3"/>
       </g>
     </svg>
     """
@@ -118,11 +143,14 @@ def _render_background_layers(fx_mode: str) -> None:
         f"""
         <div class="ss-bg-stage" aria-hidden="true">
             <div class="ss-bg-grid"></div>
+            {aurora_svg}
             <div class="ss-orb ss-orb-1"></div>
             <div class="ss-orb ss-orb-2"></div>
             <div class="ss-orb ss-orb-3"></div>
             <div class="ss-orb ss-orb-4"></div>
             <div class="ss-orb ss-orb-5"></div>
+            <div class="ss-orb ss-orb-6"></div>
+            <div class="ss-orb ss-orb-7"></div>
             {ecg_svg.format(pos="ss-bg-ecg-top", stroke=ecg_color)}
             {ecg_svg.format(pos="ss-bg-ecg-bottom", stroke=ecg_color)}
             {neurons_svg}
@@ -133,9 +161,8 @@ def _render_background_layers(fx_mode: str) -> None:
 
 
 def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
-    """Menyisipkan canvas jaringan partikel ringan (<=48 titik) dengan fallback senyap."""
+    """Menyisipkan canvas jaringan partikel interaktif (56 titik multi-warna) dengan fallback senyap."""
     try:
-        active = "true" if fx_mode == "full" else "false"
         dark_js = "true" if dark_mode else "false"
         components.html(
             f"""
@@ -144,9 +171,8 @@ def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
               try {{
                 var doc = window.parent.document;
                 var existing = doc.getElementById('ss-particle-canvas');
-                var shouldRun = {active};
                 var isDark = {dark_js};
-                if (!shouldRun || (window.parent.matchMedia && window.parent.matchMedia('(prefers-reduced-motion: reduce)').matches)) {{
+                if (window.parent.matchMedia && window.parent.matchMedia('(prefers-reduced-motion: reduce)').matches) {{
                   if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
                   return;
                 }}
@@ -157,7 +183,7 @@ def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
                 var canvas = doc.createElement('canvas');
                 canvas.id = 'ss-particle-canvas';
                 canvas.dataset.dark = isDark ? '1' : '0';
-                canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0.55;';
+                canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0.68;';
                 doc.body.appendChild(canvas);
                 var ctx = canvas.getContext('2d');
                 if (!ctx) return;
@@ -168,15 +194,20 @@ def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
                 }}
                 resize();
                 window.parent.addEventListener('resize', resize);
-                var count = 42;
+                var mouse = {{ x: -9999, y: -9999 }};
+                doc.addEventListener('mousemove', function(ev) {{ mouse.x = ev.clientX; mouse.y = ev.clientY; }});
+                var palette = ['20,184,166', '6,182,212', '99,102,241', '236,72,153', '56,189,248'];
+                var count = 56;
                 var pts = [];
                 for (var i = 0; i < count; i++) {{
                   pts.push({{
                     x: Math.random() * w,
                     y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.38,
-                    vy: (Math.random() - 0.5) * 0.38,
-                    r: 1.4 + Math.random() * 1.6
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: 1.6 + Math.random() * 2.1,
+                    rgb: palette[i % palette.length],
+                    phase: Math.random() * Math.PI * 2
                   }});
                 }}
                 var paused = false;
@@ -186,25 +217,33 @@ def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
                   if (!paused) {{
                     ctx.clearRect(0, 0, w, h);
                     var darkNow = canvas.dataset.dark === '1';
-                    var dotColor = darkNow ? 'rgba(0, 229, 195, 0.55)' : 'rgba(6, 182, 212, 0.42)';
                     var lineRgb = darkNow ? '56, 189, 248' : '15, 157, 138';
                     for (var i = 0; i < pts.length; i++) {{
                       var p = pts[i];
+                      p.phase += 0.03;
+                      var mdx = p.x - mouse.x, mdy = p.y - mouse.y;
+                      var md2 = mdx * mdx + mdy * mdy;
+                      if (md2 < 16000 && md2 > 1) {{
+                        var mf = (1 - Math.sqrt(md2) / 126) * 0.35;
+                        p.x += (mdx / Math.sqrt(md2)) * mf;
+                        p.y += (mdy / Math.sqrt(md2)) * mf;
+                      }}
                       p.x += p.vx; p.y += p.vy;
                       if (p.x < 0 || p.x > w) p.vx *= -1;
                       if (p.y < 0 || p.y > h) p.vy *= -1;
+                      var pulseR = p.r + Math.sin(p.phase) * 0.45;
                       ctx.beginPath();
-                      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                      ctx.fillStyle = dotColor;
+                      ctx.arc(p.x, p.y, Math.max(1, pulseR), 0, Math.PI * 2);
+                      ctx.fillStyle = 'rgba(' + p.rgb + ',' + (darkNow ? 0.68 : 0.48) + ')';
                       ctx.fill();
                       for (var j = i + 1; j < pts.length; j++) {{
                         var q = pts[j];
                         var dx = p.x - q.x, dy = p.y - q.y;
                         var d2 = dx * dx + dy * dy;
-                        if (d2 < 14400) {{
-                          var alpha = (1 - d2 / 14400) * (darkNow ? 0.22 : 0.14);
+                        if (d2 < 16500) {{
+                          var alpha = (1 - d2 / 16500) * (darkNow ? 0.26 : 0.16);
                           ctx.strokeStyle = 'rgba(' + lineRgb + ',' + alpha.toFixed(3) + ')';
-                          ctx.lineWidth = 0.9;
+                          ctx.lineWidth = 0.95;
                           ctx.beginPath();
                           ctx.moveTo(p.x, p.y);
                           ctx.lineTo(q.x, q.y);

@@ -148,8 +148,63 @@ h1, h2, h3, h4, .ss-heading {
 
 .ss-orb-5 {
   width: 240px; height: 240px; top: 46%; left: -60px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.25), transparent 70%);
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.28), transparent 70%);
   animation: ssOrbFloatA 36s ease-in-out infinite alternate;
+}
+
+.ss-orb-6 {
+  width: 280px; height: 280px; top: 32%; left: 42%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.30), transparent 70%);
+  animation: ssOrbFloatB 30s ease-in-out infinite alternate;
+}
+
+.ss-orb-7 {
+  width: 220px; height: 220px; bottom: 26%; left: 10%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.20), transparent 70%);
+  animation: ssOrbFloatA 27s ease-in-out infinite alternate-reverse;
+}
+
+/* Lapisan pita Aurora mengalir */
+.ss-bg-aurora {
+  position: absolute;
+  top: 4%;
+  left: -4%;
+  width: 108%;
+  height: 420px;
+  filter: blur(18px);
+  pointer-events: none;
+  animation: ssAuroraDrift 22s ease-in-out infinite alternate;
+}
+
+.ss-aurora-wave {
+  animation: ssAuroraWave 16s ease-in-out infinite alternate;
+}
+
+.ss-aurora-wave-2 {
+  animation: ssAuroraWave 20s ease-in-out infinite alternate-reverse;
+}
+
+.ss-flow-line {
+  stroke-dasharray: 8 6;
+  animation: ssFlowDash 14s linear infinite;
+}
+
+.ss-orbit-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssOrbitSpin 28s linear infinite;
+}
+
+.ss-orbit-spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssOrbitSpin 34s linear infinite reverse;
+}
+
+.ss-hex-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssHexFloat 9s ease-in-out infinite alternate;
 }
 
 /* Lapisan garis ECG / pulse horizontal */
@@ -421,6 +476,8 @@ div[data-testid="stExpander"] {
   position: relative;
   overflow: hidden;
   background: var(--ss-card) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--ss-card-border) !important;
   border-radius: var(--ss-radius-card) !important;
   box-shadow: var(--ss-card-shadow) !important;
@@ -970,6 +1027,22 @@ div[data-testid="stExpander"] {
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
 }
 
+.stButton > button[kind="primary"]::after,
+.stFormSubmitButton > button[kind="primary"]::after,
+.stButton > button[data-testid="stBaseButton-primary"]::after,
+.stFormSubmitButton > button[data-testid="stBaseButton-primary"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+  transform: skewX(-20deg);
+  animation: ssBtnShimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .stButton > button[kind="primary"]:hover,
 .stFormSubmitButton > button[kind="primary"]:hover,
 .stButton > button[data-testid="stBaseButton-primary"]:hover,
@@ -1003,6 +1076,16 @@ div[data-testid="stExpander"] {
   right: 24px;
   z-index: 999;
   width: auto !important;
+}
+
+.st-key-chat_fab::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid rgba(20, 184, 166, 0.48);
+  pointer-events: none;
+  animation: ssSonarRipple 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .st-key-chat_fab button {
@@ -1181,7 +1264,42 @@ div[data-testid="stPopoverBody"] {
   100% { box-shadow: 0 14px 36px rgba(6, 182, 212, 0.22), 0 0 18px rgba(0, 229, 195, 0.25); }
 }
 
-/* ======================== KONTROL EFEK VISUAL (RINGAN & MATI) ======================== */
+@keyframes ssAuroraDrift {
+  0% { transform: translateY(0px) translateX(-12px) scale(1); }
+  100% { transform: translateY(16px) translateX(14px) scale(1.04); }
+}
+
+@keyframes ssAuroraWave {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(14px); }
+}
+
+@keyframes ssFlowDash {
+  0% { stroke-dashoffset: 140; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes ssOrbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ssHexFloat {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(12deg); }
+}
+
+@keyframes ssBtnShimmer {
+  0%, 60% { left: -75%; }
+  85%, 100% { left: 135%; }
+}
+
+@keyframes ssSonarRipple {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+/* Efek visual selalu Penuh; hormati prefers-reduced-motion untuk aksesibilitas */
 .stApp:has(#ss-fx-lite) .ss-bg-ecg,
 .stApp:has(#ss-fx-lite) .ss-bg-neurons,
 .stApp:has(#ss-fx-lite) .ss-bg-grid {
