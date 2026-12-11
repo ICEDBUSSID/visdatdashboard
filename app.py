@@ -30,6 +30,7 @@ from views import (  # noqa: E402
 )
 from views.ui_components import (  # noqa: E402
     LOGO_PATH,
+    clean_html,
     load_global_css,
     render_chat_panel,
     render_university_logo_block,
@@ -89,16 +90,18 @@ st.session_state["_pages"] = {
 # 5. Sidebar kiri gelap: brand, navigasi, toggle Mode Gelap & kutipan
 with st.sidebar:
     st.markdown(
-        f"""
-        <div class="ss-sidebar-brand">
-            <div style="font-size:1.25rem; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif; color:#FFFFFF;">
-                {BRAND_NAME}
+        clean_html(
+            f"""
+            <div class="ss-sidebar-brand">
+                <div style="font-size:1.25rem; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif; color:#FFFFFF;">
+                    {BRAND_NAME}
+                </div>
+                <div style="font-size:0.78rem; color:#94A3B8; margin-top:2px;">
+                    {SIDEBAR_TAGLINE}
+                </div>
             </div>
-            <div style="font-size:0.78rem; color:#94A3B8; margin-top:2px;">
-                {SIDEBAR_TAGLINE}
-            </div>
-        </div>
-        """,
+            """
+        ),
         unsafe_allow_html=True,
     )
 

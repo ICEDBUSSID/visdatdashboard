@@ -24,6 +24,7 @@ from views.ui_components import (
     COLOR_NON_STROKE,
     COLOR_SKY,
     COLOR_STROKE,
+    clean_html,
     get_hero_svg_data_uri,
     render_footer,
     render_ring_gauge_html,
@@ -137,33 +138,35 @@ def render() -> None:
 
     with st.container(key="hero"):
         st.markdown(
-            f"""
-            <div class="ss-hero-visual-layer">
-                {bg_img_html}
-                <div class="ss-hero-float-icons" aria-hidden="true">
-                    <div class="ss-float-med-chip ss-chip-1">{svg_icon("heart-pulse", 18)}</div>
-                    <div class="ss-float-med-chip ss-chip-2">{svg_icon("brain", 18)}</div>
-                    <div class="ss-float-med-chip ss-chip-3">{svg_icon("droplet", 18)}</div>
-                    <div class="ss-float-med-chip ss-chip-4">{svg_icon("scale", 18)}</div>
-                </div>
-                <div class="ss-hero-content">
-                    <div class="ss-hero-badge"><span class="ss-dot-green"></span> CYBER BIO PULSE · PREDIKSI RISIKO STROKE</div>
-                    <h1 class="ss-hero-title">
-                        <span class="ss-word-reveal">Kenali risiko strokemu sejak dini.</span>
-                    </h1>
-                    <p class="ss-hero-subtitle">
-                        Pahami faktor risiko dari <b>{format_id_int(summary['total_patients'])} pasien</b> rekam medis
-                        dan gaya hidup dengan bantuan tiga model machine learning: KNN, Random Forest, dan XGBoost.
-                    </p>
-                    <div class="ss-hero-ecg-wrap">
-                        <svg width="260" height="28" viewBox="0 0 260 28" fill="none" aria-hidden="true">
-                            <path class="ss-ecg-line" d="M2 15H54L66 4L78 24L90 9L100 15H158L168 6L178 22L188 10L196 15H258"
-                                  stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+            clean_html(
+                f"""
+                <div class="ss-hero-visual-layer">
+                    {bg_img_html}
+                    <div class="ss-hero-float-icons" aria-hidden="true">
+                        <div class="ss-float-med-chip ss-chip-1">{svg_icon("heart-pulse", 18)}</div>
+                        <div class="ss-float-med-chip ss-chip-2">{svg_icon("brain", 18)}</div>
+                        <div class="ss-float-med-chip ss-chip-3">{svg_icon("droplet", 18)}</div>
+                        <div class="ss-float-med-chip ss-chip-4">{svg_icon("scale", 18)}</div>
+                    </div>
+                    <div class="ss-hero-content">
+                        <div class="ss-hero-badge"><span class="ss-dot-green"></span> PREDIKSI RISIKO STROKE · MACHINE LEARNING</div>
+                        <h1 class="ss-hero-title">
+                            <span class="ss-word-reveal">Kenali risiko strokemu sejak dini.</span>
+                        </h1>
+                        <p class="ss-hero-subtitle">
+                            Pahami faktor risiko dari <b>{format_id_int(summary['total_patients'])} pasien</b> rekam medis
+                            dan gaya hidup dengan bantuan tiga model machine learning: KNN, Random Forest, dan XGBoost.
+                        </p>
+                        <div class="ss-hero-ecg-wrap">
+                            <svg width="260" height="28" viewBox="0 0 260 28" fill="none" aria-hidden="true">
+                                <path class="ss-ecg-line" d="M2 15H54L66 4L78 24L90 9L100 15H158L168 6L178 22L188 10L196 15H258"
+                                      stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                     </div>
                 </div>
-            </div>
-            """,
+                """
+            ),
             unsafe_allow_html=True,
         )
         c_btn1, c_btn2, _ = st.columns([1.05, 1.05, 2.7])
@@ -187,19 +190,21 @@ def render() -> None:
     for col, lbl, val, sub, ico, acc, pts in kpis:
         with col:
             st.markdown(
-                f"""
-                <div class="ss-kpi-card" style="--kpi-accent:{acc};">
-                    <div class="ss-kpi-top">
-                        <span class="ss-kpi-lbl">{lbl}</span>
-                        <span style="color:{acc};">{svg_icon(ico, 16)}</span>
+                clean_html(
+                    f"""
+                    <div class="ss-kpi-card" style="--kpi-accent:{acc};">
+                        <div class="ss-kpi-top">
+                            <span class="ss-kpi-lbl">{lbl}</span>
+                            <span style="color:{acc};">{svg_icon(ico, 16)}</span>
+                        </div>
+                        <div class="ss-kpi-val">{val}</div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
+                            <span class="ss-kpi-sub">{sub}</span>
+                            {_sparkline_svg(acc, pts)}
+                        </div>
                     </div>
-                    <div class="ss-kpi-val">{val}</div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
-                        <span class="ss-kpi-sub">{sub}</span>
-                        {_sparkline_svg(acc, pts)}
-                    </div>
-                </div>
-                """,
+                    """
+                ),
                 unsafe_allow_html=True,
             )
 
@@ -250,22 +255,24 @@ def render() -> None:
 
                 all_m = pred["all_models_percent"]
                 st.markdown(
-                    f"""
-                    <div class="ss-mini-stat-grid">
-                        <div class="ss-mini-stat-item">
-                            <div class="ss-mini-val">{format_id_pct(all_m['knn'], 1)}</div>
-                            <div class="ss-mini-lbl">KNN</div>
+                    clean_html(
+                        f"""
+                        <div class="ss-mini-stat-grid">
+                            <div class="ss-mini-stat-item">
+                                <div class="ss-mini-val">{format_id_pct(all_m['knn'], 1)}</div>
+                                <div class="ss-mini-lbl">KNN</div>
+                            </div>
+                            <div class="ss-mini-stat-item">
+                                <div class="ss-mini-val">{format_id_pct(all_m['rf'], 1)}</div>
+                                <div class="ss-mini-lbl">Random Forest</div>
+                            </div>
+                            <div class="ss-mini-stat-item">
+                                <div class="ss-mini-val">{format_id_pct(all_m['xgb'], 1)}</div>
+                                <div class="ss-mini-lbl">XGBoost</div>
+                            </div>
                         </div>
-                        <div class="ss-mini-stat-item">
-                            <div class="ss-mini-val">{format_id_pct(all_m['rf'], 1)}</div>
-                            <div class="ss-mini-lbl">Random Forest</div>
-                        </div>
-                        <div class="ss-mini-stat-item">
-                            <div class="ss-mini-val">{format_id_pct(all_m['xgb'], 1)}</div>
-                            <div class="ss-mini-lbl">XGBoost</div>
-                        </div>
-                    </div>
-                    """,
+                        """
+                    ),
                     unsafe_allow_html=True,
                 )
 
@@ -416,19 +423,21 @@ def render() -> None:
             bars_html = []
             for icon_name, label, pct_val in imp_items:
                 bars_html.append(
-                    f"""
-                    <div class="ss-imp-row">
-                        <div class="ss-imp-head">
-                            <span style="display:inline-flex; align-items:center; gap:6px;">
-                                {svg_icon(icon_name, 14, "#0F9D8A")} {label}
-                            </span>
-                            <span>{format_id_pct(pct_val, 1)}</span>
+                    clean_html(
+                        f"""
+                        <div class="ss-imp-row">
+                            <div class="ss-imp-head">
+                                <span style="display:inline-flex; align-items:center; gap:6px;">
+                                    {svg_icon(icon_name, 14, "#0F9D8A")} {label}
+                                </span>
+                                <span>{format_id_pct(pct_val, 1)}</span>
+                            </div>
+                            <div class="ss-imp-track">
+                                <div class="ss-imp-fill" style="width: {min(100.0, max(4.0, pct_val * 1.15)):.1f}%;"></div>
+                            </div>
                         </div>
-                        <div class="ss-imp-track">
-                            <div class="ss-imp-fill" style="width: {min(100.0, max(4.0, pct_val * 1.15)):.1f}%;"></div>
-                        </div>
-                    </div>
-                    """
+                        """
+                    )
                 )
             st.markdown("".join(bars_html), unsafe_allow_html=True)
             if st.button("Coba Simulasi →", type="primary", key="home_sim_btn"):
@@ -490,12 +499,14 @@ def render() -> None:
             )
             for acc_col, title_txt, desc_html in _compute_auto_insights():
                 st.markdown(
-                    f"""
-                    <div class="ss-insight-pill" style="--insight-accent:{acc_col}; margin-bottom:10px;">
-                        <div style="font-weight:700; margin-bottom:2px; color:{acc_col};">{title_txt}</div>
-                        <div style="font-size:0.83rem; opacity:0.92;">{desc_html}</div>
-                    </div>
-                    """,
+                    clean_html(
+                        f"""
+                        <div class="ss-insight-pill" style="--insight-accent:{acc_col}; margin-bottom:10px;">
+                            <div style="font-weight:700; margin-bottom:2px; color:{acc_col};">{title_txt}</div>
+                            <div style="font-size:0.83rem; opacity:0.92;">{desc_html}</div>
+                        </div>
+                        """
+                    ),
                     unsafe_allow_html=True,
                 )
 

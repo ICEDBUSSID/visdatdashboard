@@ -53,6 +53,15 @@ def is_dark_mode() -> bool:
     return bool(st.session_state.get("dark_mode", False))
 
 
+def clean_html(raw: str) -> str:
+    """Menghapus indentasi awal agar Markdown Streamlit selalu merender HTML secara utuh."""
+    return "\n".join(
+        line.strip()
+        for line in raw.splitlines()
+        if line.strip() and not line.strip().startswith("<!--")
+    )
+
+
 def get_visual_fx() -> str:
     """Selalu mengaktifkan efek visual Penuh secara default."""
     return "full"
@@ -140,22 +149,24 @@ def _render_background_layers(fx_mode: str) -> None:
     """
 
     st.markdown(
-        f"""
-        <div class="ss-bg-stage" aria-hidden="true">
-            <div class="ss-bg-grid"></div>
-            {aurora_svg}
-            <div class="ss-orb ss-orb-1"></div>
-            <div class="ss-orb ss-orb-2"></div>
-            <div class="ss-orb ss-orb-3"></div>
-            <div class="ss-orb ss-orb-4"></div>
-            <div class="ss-orb ss-orb-5"></div>
-            <div class="ss-orb ss-orb-6"></div>
-            <div class="ss-orb ss-orb-7"></div>
-            {ecg_svg.format(pos="ss-bg-ecg-top", stroke=ecg_color)}
-            {ecg_svg.format(pos="ss-bg-ecg-bottom", stroke=ecg_color)}
-            {neurons_svg}
-        </div>
-        """,
+        clean_html(
+            f"""
+            <div class="ss-bg-stage" aria-hidden="true">
+                <div class="ss-bg-grid"></div>
+                {aurora_svg}
+                <div class="ss-orb ss-orb-1"></div>
+                <div class="ss-orb ss-orb-2"></div>
+                <div class="ss-orb ss-orb-3"></div>
+                <div class="ss-orb ss-orb-4"></div>
+                <div class="ss-orb ss-orb-5"></div>
+                <div class="ss-orb ss-orb-6"></div>
+                <div class="ss-orb ss-orb-7"></div>
+                {ecg_svg.format(pos="ss-bg-ecg-top", stroke=ecg_color)}
+                {ecg_svg.format(pos="ss-bg-ecg-bottom", stroke=ecg_color)}
+                {neurons_svg}
+            </div>
+            """
+        ),
         unsafe_allow_html=True,
     )
 
@@ -321,11 +332,13 @@ def render_university_logo_block(variant: str = "topbar") -> None:
     if variant == "topbar":
         if uri is not None:
             st.markdown(
-                f"""
-                <div class="ss-uni-corner-logo">
-                    <img src="{uri}" alt="Logo {INSTITUTION_NAME}" aria-label="Logo {INSTITUTION_NAME}" />
-                </div>
-                """,
+                clean_html(
+                    f"""
+                    <div class="ss-uni-corner-logo">
+                        <img src="{uri}" alt="Logo {INSTITUTION_NAME}" aria-label="Logo {INSTITUTION_NAME}" />
+                    </div>
+                    """
+                ),
                 unsafe_allow_html=True,
             )
         else:
@@ -338,15 +351,17 @@ def render_university_logo_block(variant: str = "topbar") -> None:
     if variant == "sidebar":
         img_tag = f'<img src="{uri}" alt="Logo {INSTITUTION_NAME}" />' if uri else ""
         st.markdown(
-            f"""
-            <div class="ss-sidebar-uni-credit">
-                {img_tag}
-                <div class="ss-sidebar-uni-text">
-                    <strong>{INSTITUTION_NAME}</strong>
-                    <span>Proyek Penelitian · {BRAND_NAME}</span>
+            clean_html(
+                f"""
+                <div class="ss-sidebar-uni-credit">
+                    {img_tag}
+                    <div class="ss-sidebar-uni-text">
+                        <strong>{INSTITUTION_NAME}</strong>
+                        <span>Proyek Penelitian · {BRAND_NAME}</span>
+                    </div>
                 </div>
-            </div>
-            """,
+                """
+            ),
             unsafe_allow_html=True,
         )
         return
@@ -394,13 +409,15 @@ def render_topbar() -> None:
             )
         with c_pills:
             st.markdown(
-                f"""
-                <div class="ss-topbar-pills">
-                    <span class="ss-top-pill"><span class="ss-dot-green"></span>Model aktif: {best_name} · AUC {format_id_num(best_auc, 2)}</span>
-                    <span class="ss-top-pill">{svg_icon("database", 14, "#0F9D8A")} {format_id_int(summary['total_patients'])} pasien</span>
-                    <span class="ss-top-pill">{svg_icon("calendar", 14, "#0284C7")} {tgl_str}</span>
-                </div>
-                """,
+                clean_html(
+                    f"""
+                    <div class="ss-topbar-pills">
+                        <span class="ss-top-pill"><span class="ss-dot-green"></span>Model aktif: {best_name} · AUC {format_id_num(best_auc, 2)}</span>
+                        <span class="ss-top-pill">{svg_icon("database", 14, "#0F9D8A")} {format_id_int(summary['total_patients'])} pasien</span>
+                        <span class="ss-top-pill">{svg_icon("calendar", 14, "#0284C7")} {tgl_str}</span>
+                    </div>
+                    """
+                ),
                 unsafe_allow_html=True,
             )
         with c_bell:
@@ -455,20 +472,22 @@ def render_page_header(
 ) -> None:
     """Merender H1 responsif, ikon SVG identitas halaman, garis bawah beranimasi, dan subjudul."""
     st.markdown(
-        f"""
-        <div class="ss-page-header-box">
-            <div style="display:flex; align-items:center; gap:12px;">
-                <span class="ss-card-head-icon" style="width:40px; height:40px; border-radius:14px; color:{accent};">
-                    {svg_icon(icon, size=22)}
-                </span>
-                <h1 class="ss-page-title" style="margin:0;">
-                    {title_plain} <span class="ss-gradient-text">{title_highlight}</span>
-                </h1>
+        clean_html(
+            f"""
+            <div class="ss-page-header-box">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="ss-card-head-icon" style="width:40px; height:40px; border-radius:14px; color:{accent};">
+                        {svg_icon(icon, size=22)}
+                    </span>
+                    <h1 class="ss-page-title" style="margin:0;">
+                        {title_plain} <span class="ss-gradient-text">{title_highlight}</span>
+                    </h1>
+                </div>
+                <div class="ss-page-header-bar"></div>
+                <p class="ss-page-subtitle" style="margin-top:8px;">{subtitle}</p>
             </div>
-            <div class="ss-page-header-bar"></div>
-            <p class="ss-page-subtitle" style="margin-top:8px;">{subtitle}</p>
-        </div>
-        """,
+            """
+        ),
         unsafe_allow_html=True,
     )
 
@@ -561,21 +580,23 @@ def render_footer() -> None:
             img_html = f'<img src="{uri}" alt="Logo {INSTITUTION_NAME}" />'
 
     st.markdown(
-        f"""
-        <div class="ss-footer">
-            <div class="ss-footer-brand">
-                {img_html}
-                <div>
-                    <div><strong>{FOOTER_PRIMARY}</strong> · {DEPLOYMENT_MODE_LABEL}</div>
-                    <div style="font-size: 0.77rem; margin-top: 2px;">{FOOTER_DISCLAIMER}</div>
+        clean_html(
+            f"""
+            <div class="ss-footer">
+                <div class="ss-footer-brand">
+                    {img_html}
+                    <div>
+                        <div><strong>{FOOTER_PRIMARY}</strong> · {DEPLOYMENT_MODE_LABEL}</div>
+                        <div style="font-size: 0.77rem; margin-top: 2px;">{FOOTER_DISCLAIMER}</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+                    <a href="{INSTITUTION_URL}" target="_blank" style="color: #0F9D8A; text-decoration: none; font-weight: 600;">Situs Kampus</a>
+                    <a href="{GITHUB_REPO_URL}" target="_blank" style="color: #0284C7; text-decoration: none; font-weight: 600;">Repository GitHub</a>
                 </div>
             </div>
-            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
-                <a href="{INSTITUTION_URL}" target="_blank" style="color: #0F9D8A; text-decoration: none; font-weight: 600;">Situs Kampus</a>
-                <a href="{GITHUB_REPO_URL}" target="_blank" style="color: #0284C7; text-decoration: none; font-weight: 600;">Repository GitHub</a>
-            </div>
-        </div>
-        """,
+            """
+        ),
         unsafe_allow_html=True,
     )
 
