@@ -412,12 +412,62 @@ h1, h2, h3, h4, .ss-heading {
   margin-bottom: 0.65rem;
 }
 
+.st-key-topbar [data-testid="stTextInput"] [data-baseweb="input"],
+.st-key-topbar [data-testid="stTextInput"] [data-baseweb="base-input"] {
+  border-radius: 999px !important;
+  background: rgba(8, 36, 49, 0.94) !important;
+  border: 1.2px solid rgba(0, 229, 195, 0.34) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.st-key-topbar [data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
+.st-key-topbar [data-testid="stTextInput"] [data-baseweb="base-input"]:focus-within {
+  border-color: #14B8A6 !important;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22), 0 4px 16px rgba(6, 182, 212, 0.20) !important;
+}
+
 .st-key-topbar [data-testid="stTextInput"] input {
   border-radius: 999px !important;
-  background: var(--ss-search-bg) !important;
-  border: 1px solid var(--ss-card-border) !important;
+  background: transparent !important;
+  border: none !important;
   padding: 0.55rem 1rem !important;
-  color: var(--ss-text) !important;
+  color: #ECFEFF !important;
+  caret-color: #14B8A6 !important;
+}
+
+.st-key-topbar [data-testid="stTextInput"] input::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+
+/* Tombol Notifikasi Popover di Topbar agar konsisten gelap (tidak putih) */
+.st-key-topbar [data-testid="stPopover"] button,
+.st-key-topbar button[data-testid="stPopoverButton"],
+[data-testid="stPopover"] > div > button {
+  border-radius: 999px !important;
+  background: rgba(8, 36, 49, 0.94) !important;
+  border: 1.2px solid rgba(0, 229, 195, 0.34) !important;
+  color: #ECFEFF !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.st-key-topbar [data-testid="stPopover"] button svg,
+.st-key-topbar button[data-testid="stPopoverButton"] svg,
+.st-key-topbar [data-testid="stPopover"] button span {
+  color: #ECFEFF !important;
+  fill: currentColor !important;
+}
+
+.st-key-topbar [data-testid="stPopover"] button:hover,
+.st-key-topbar button[data-testid="stPopoverButton"]:hover,
+[data-testid="stPopover"] > div > button:hover {
+  background: rgba(20, 184, 166, 0.22) !important;
+  border-color: #14B8A6 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(20, 184, 166, 0.32) !important;
 }
 
 .ss-topbar-pills {
