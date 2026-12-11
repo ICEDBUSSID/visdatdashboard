@@ -1,0 +1,47 @@
+{
+  "notice": "Saat ini StrokeSight Assistant berjalan dalam **Mode FAQ Terbatas** karena kunci API LLM belum dikonfigurasi pada secrets. Kamu tetap dapat menanyakan istilah medis, metrik model, panduan form, serta menjalankan beberapa pertanyaan data dan prediksi dasar.",
+  "faqs": [
+    {
+      "id": "fast",
+      "keywords": ["gejala", "fast", "tanda", "peringatan", "darurat", "wajah", "pelo"],
+      "question": "Apa saja tanda peringatan stroke (FAST)?",
+      "answer": "**Tanda Peringatan Stroke (metode F.A.S.T.):**\n- **F (Face):** Wajah tampak mencong atau turun di satu sisi saat tersenyum.\n- **A (Arm):** Salah satu lengan terasa lemah atau mati rasa saat diangkat.\n- **S (Speech):** Bicara menjadi pelo, cadel, atau sulit dipahami.\n- **T (Time):** Waktu sangat berharga — jika gejala ini muncul mendadak, **segera hubungi 112/119 atau bawa ke IGD terdekat**."
+    },
+    {
+      "id": "pencegahan",
+      "keywords": ["cegah", "pencegahan", "gaya hidup", "sehat", "tips", "kurangi risiko"],
+      "question": "Bagaimana cara umum menjaga kesehatan untuk menurunkan risiko stroke?",
+      "answer": "**Langkah edukasi pencegahan umum:**\n- Mengontrol tekanan darah secara rutin agar tetap di batas sehat.\n- Menjaga kadar gula darah dan pola makan seimbang rendah garam/gula jenuh.\n- Berhenti merokok serta menghindari paparan asap rokok.\n- Beraktivitas fisik rutin (mis. ±150 menit/minggu intensitas sedang) sesuai kondisi tubuh.\n- Memeriksakan kondisi jantung secara berkala ke dokter.\n\n*Catatan: Informasi ini bersifat edukasi umum, bukan saran pengobatan pribadi.*"
+    },
+    {
+      "id": "accuracy_imbalanced",
+      "keywords": ["accuracy", "akurasi", "imbalanced", "tidak seimbang", "metrik", "roc", "auc", "pr-auc", "recall", "f1"],
+      "question": "Mengapa Accuracy tidak dijadikan metrik utama pada proyek ini?",
+      "answer": "Dataset memiliki ketidakseimbangan kelas ekstrem (~95,1% tidak stroke dan ~4,9% stroke). Jika sebuah model menebak *semua* pasien tidak stroke, akurasinya tetap **~95,1%**, namun gagal total mendeteksi kasus stroke (Recall = 0%). Karena itu, metrik utama yang dipakai adalah **ROC-AUC**, **PR-AUC**, **Recall**, dan **F1-Score** pada kelas positif."
+    },
+    {
+      "id": "smote",
+      "keywords": ["smote", "oversampling", "class_weight", "scale_pos_weight", "imbalance"],
+      "question": "Apa itu SMOTE dan bagaimana cara menangani data tidak seimbang?",
+      "answer": "**SMOTE** (*Synthetic Minority Over-sampling Technique*) membuat sampel sintetis untuk kelas minoritas (kasus stroke) **hanya di data latih (train set)** setelah split 80/20 agar tidak terjadi *data leakage*. Strategi ini dibandingkan dengan pembobotan kelas (`class_weight` / `scale_pos_weight`) untuk melihat pendekatan mana yang memberi ROC-AUC dan F1 terbaik."
+    },
+    {
+      "id": "shap",
+      "keywords": ["shap", "faktor", "interpretasi", "penjelasan", "feature importance"],
+      "question": "Apa itu SHAP?",
+      "answer": "**SHAP** (*SHapley Additive exPlanations*) adalah metode interpretabilitas berbasis teori permainan yang menghitung seberapa besar kontribusi tiap fitur (seperti usia, kadar glukosa, hipertensi, atau status merokok) dalam mendorong naik atau turunnya estimasi risiko pada model XGBoost, baik secara global maupun per pasien."
+    },
+    {
+      "id": "models",
+      "keywords": ["knn", "random forest", "xgboost", "algoritma", "perbedaan model"],
+      "question": "Apa perbedaan KNN, Random Forest, dan XGBoost?",
+      "answer": "- **K-Nearest Neighbors (KNN):** Memprediksi berdasarkan kemiripan jarak dengan *K* pasien terdekat (wajib menggunakan *StandardScaler*).\n- **Random Forest:** Gabungan banyak pohon keputusan paralel (*bagging*) untuk mengurangi *overfitting*.\n- **XGBoost:** Pohon keputusan berurutan (*gradient boosting*) di mana setiap pohon memperbaiki kesalahan pohon sebelumnya — umumnya sangat kuat pada data tabular."
+    },
+    {
+      "id": "dashboard_guide",
+      "keywords": ["halaman", "navigasi", "menu", "cara pakai", "dashboard", "fitur"],
+      "question": "Apa saja halaman di dashboard StrokeSight?",
+      "answer": "- **Overview:** Ringkasan KPI dataset & tombol cepat.\n- **Eksplorasi Data (EDA):** Grafik distribusi, tingkat stroke per kategori, korelasi, dan filter interaktif.\n- **Performa Model:** Perbandingan KNN vs RF vs XGBoost, kurva ROC/PR, confusion matrix, kalibrasi, & SHAP.\n- **Prediksi Risiko:** Formulir 10 field dengan tooltip kriteria, kalkulator BMI, gauge risiko, & faktor teratas.\n- **Tentang:** Metodologi lengkap, sumber dataset, dan keterbatasan model."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Environment & cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Secrets Streamlit (JANGAN di-commit ke GitHub)
+.streamlit/secrets.toml
+
+# Jupyter & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log & temporary files
+*.log
+tmp/

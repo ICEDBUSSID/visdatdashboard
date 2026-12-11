@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="ssGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#ssGrad)" fill-opacity="0.14" stroke="url(#ssGrad)" stroke-width="2.5"/>
+  <!-- Siluet geometris otak / perisai kesehatan -->
+  <path d="M32 14C23.5 14 17 20.2 17 28.5C17 34.4 20.4 39.2 25.2 41.5V46C25.2 47.7 26.5 49 28.2 49H35.8C37.5 49 38.8 47.7 38.8 46V41.5C43.6 39.2 47 34.4 47 28.5C47 20.2 40.5 14 32 14Z" stroke="url(#ssGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Garis pulse/detak di dalam siluet -->
+  <path d="M19 30H25L28 23.5L32.5 36L36 27.5L39 30H45" stroke="url(#ssGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

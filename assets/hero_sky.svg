@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" fill="none">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BFE3F5" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#EAF6FC" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeBottom" x1="0" y1="260" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#skyBg)"/>
+
+  <!-- Awan lembut -->
+  <g fill="#FFFFFF" fill-opacity="0.72">
+    <ellipse cx="640" cy="86" rx="76" ry="22"/>
+    <ellipse cx="685" cy="76" rx="48" ry="22"/>
+    <ellipse cx="950" cy="64" rx="92" ry="24"/>
+    <ellipse cx="1010" cy="54" rx="52" ry="20"/>
+    <ellipse cx="420" cy="110" rx="64" ry="18" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Layer gedung belakang (siluet biru keabuan lembut) -->
+  <g fill="#9CCCE3" fill-opacity="0.55">
+    <rect x="650" y="185" width="70" height="165" rx="8"/>
+    <rect x="735" y="150" width="85" height="200" rx="10"/>
+    <rect x="975" y="175" width="76" height="175" rx="8"/>
+    <rect x="1065" y="200" width="68" height="150" rx="8"/>
+  </g>
+
+  <!-- Gedung Klinik / Rumah Sakit utama di kanan -->
+  <g>
+    <rect x="820" y="140" width="150" height="210" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#9CCCE3" stroke-width="2"/>
+    <rect x="865" y="114" width="60" height="26" rx="6" fill="#0F9D8A" fill-opacity="0.9"/>
+    <!-- Tanda palang medis -->
+    <rect x="891" y="119" width="8" height="16" rx="2" fill="#FFFFFF"/>
+    <rect x="887" y="123" width="16" height="8" rx="2" fill="#FFFFFF"/>
+    <!-- Jendela klinik -->
+    <g fill="#BFE3F5">
+      <rect x="842" y="162" width="22" height="22" rx="4"/>
+      <rect x="884" y="162" width="22" height="22" rx="4"/>
+      <rect x="926" y="162" width="22" height="22" rx="4"/>
+      <rect x="842" y="198" width="22" height="22" rx="4"/>
+      <rect x="884" y="198" width="22" height="22" rx="4"/>
+      <rect x="926" y="198" width="22" height="22" rx="4"/>
+    </g>
+    <!-- Pintu masuk -->
+    <rect x="875" y="268" width="40" height="62" rx="6" fill="#0B3B47" fill-opacity="0.82"/>
+  </g>
+
+  <!-- Ikon pulse / detak jantung mengambang halus -->
+  <g opacity="0.85">
+    <circle cx="775" cy="108" r="24" fill="#FFFFFF" fill-opacity="0.85" stroke="#14B8A6" stroke-width="2"/>
+    <path d="M759 109H767L772 97L778 120L783 105L787 109H792" stroke="#0F9D8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Pepohonan hijau datar -->
+  <g>
+    <circle cx="635" cy="316" r="24" fill="#34D399" fill-opacity="0.75"/>
+    <circle cx="662" cy="322" r="19" fill="#10B981" fill-opacity="0.75"/>
+    <circle cx="798" cy="318" r="22" fill="#34D399" fill-opacity="0.8"/>
+    <circle cx="998" cy="315" r="26" fill="#10B981" fill-opacity="0.78"/>
+    <circle cx="1032" cy="324" r="20" fill="#34D399" fill-opacity="0.78"/>
+    <circle cx="1115" cy="320" r="24" fill="#10B981" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Bukit lembut di dasar -->
+  <path d="M0 345 Q 320 315 620 340 T 1200 330 L 1200 420 L 0 420 Z" fill="#D5EEF8" fill-opacity="0.65"/>
+  <rect y="260" width="1200" height="160" fill="url(#fadeBottom)"/>
+</svg>
