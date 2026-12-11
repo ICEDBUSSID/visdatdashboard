@@ -18,6 +18,7 @@ from config.fields import (
     get_glucose_status,
 )
 from config.risk import (
+    format_id_int,
     format_id_num,
     format_id_pct,
     get_risk_meta,
