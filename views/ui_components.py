@@ -49,8 +49,8 @@ COLOR_SKY = "#38BDF8"         # Biru langit bercahaya (kartu gelap)
 
 
 def is_dark_mode() -> bool:
-    """Mengembalikan True bila pengguna mengaktifkan Mode Gelap di sidebar."""
-    return bool(st.session_state.get("dark_mode", False))
+    """Mode Gelap aktif secara permanen sebagai tema utama dashboard."""
+    return True
 
 
 def clean_html(raw: str) -> str:
@@ -208,41 +208,43 @@ def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
                 var mouse = {{ x: -9999, y: -9999 }};
                 doc.addEventListener('mousemove', function(ev) {{ mouse.x = ev.clientX; mouse.y = ev.clientY; }});
                 var palette = ['20,184,166', '6,182,212', '99,102,241', '236,72,153', '56,189,248'];
-                var count = 56;
+                var count = 34;
                 var pts = [];
                 for (var i = 0; i < count; i++) {{
                   pts.push({{
                     x: Math.random() * w,
                     y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.45,
-                    vy: (Math.random() - 0.5) * 0.45,
-                    r: 1.6 + Math.random() * 2.1,
+                    vx: (Math.random() - 0.5) * 0.55,
+                    vy: (Math.random() - 0.5) * 0.55,
+                    r: 1.7 + Math.random() * 2.0,
                     rgb: palette[i % palette.length],
                     phase: Math.random() * Math.PI * 2
                   }});
                 }}
                 var paused = false;
+                var lastTs = 0;
                 doc.addEventListener('visibilitychange', function() {{ paused = doc.hidden; }});
-                function tick() {{
+                function tick(ts) {{
                   if (!doc.getElementById('ss-particle-canvas')) return;
-                  if (!paused) {{
+                  if (!paused && (ts - lastTs >= 32)) {{
+                    lastTs = ts;
                     ctx.clearRect(0, 0, w, h);
                     var darkNow = canvas.dataset.dark === '1';
                     var lineRgb = darkNow ? '56, 189, 248' : '15, 157, 138';
                     for (var i = 0; i < pts.length; i++) {{
                       var p = pts[i];
-                      p.phase += 0.03;
+                      p.phase += 0.04;
                       var mdx = p.x - mouse.x, mdy = p.y - mouse.y;
                       var md2 = mdx * mdx + mdy * mdy;
-                      if (md2 < 16000 && md2 > 1) {{
-                        var mf = (1 - Math.sqrt(md2) / 126) * 0.35;
+                      if (md2 < 14400 && md2 > 1) {{
+                        var mf = (1 - Math.sqrt(md2) / 120) * 0.45;
                         p.x += (mdx / Math.sqrt(md2)) * mf;
                         p.y += (mdy / Math.sqrt(md2)) * mf;
                       }}
                       p.x += p.vx; p.y += p.vy;
                       if (p.x < 0 || p.x > w) p.vx *= -1;
                       if (p.y < 0 || p.y > h) p.vy *= -1;
-                      var pulseR = p.r + Math.sin(p.phase) * 0.45;
+                      var pulseR = p.r + Math.sin(p.phase) * 0.4;
                       ctx.beginPath();
                       ctx.arc(p.x, p.y, Math.max(1, pulseR), 0, Math.PI * 2);
                       ctx.fillStyle = 'rgba(' + p.rgb + ',' + (darkNow ? 0.68 : 0.48) + ')';
@@ -251,10 +253,10 @@ def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
                         var q = pts[j];
                         var dx = p.x - q.x, dy = p.y - q.y;
                         var d2 = dx * dx + dy * dy;
-                        if (d2 < 16500) {{
-                          var alpha = (1 - d2 / 16500) * (darkNow ? 0.26 : 0.16);
+                        if (d2 < 24000) {{
+                          var alpha = (1 - d2 / 24000) * (darkNow ? 0.25 : 0.15);
                           ctx.strokeStyle = 'rgba(' + lineRgb + ',' + alpha.toFixed(3) + ')';
-                          ctx.lineWidth = 0.95;
+                          ctx.lineWidth = 0.9;
                           ctx.beginPath();
                           ctx.moveTo(p.x, p.y);
                           ctx.lineTo(q.x, q.y);

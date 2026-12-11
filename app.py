@@ -47,8 +47,7 @@ st.set_page_config(
     },
 )
 
-if "dark_mode" not in st.session_state:
-    st.session_state["dark_mode"] = False
+st.session_state["dark_mode"] = True
 st.session_state["visual_fx"] = "Penuh"
 
 # 2. Muat tema & desain UdaraKu-inspired (light/dark via session_state)
@@ -113,13 +112,6 @@ nav = st.navigation(
 )
 
 with st.sidebar:
-    with st.container(key="sidebar_controls"):
-        st.toggle(
-            "Mode Gelap",
-            key="dark_mode",
-            help="Beralih antara tampilan terang (langit biru lembut) dan mode gelap (deep teal).",
-        )
-
     st.markdown(
         f'<div class="ss-sidebar-quote">“{SIDEBAR_QUOTE}”</div>',
         unsafe_allow_html=True,

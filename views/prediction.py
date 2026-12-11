@@ -25,7 +25,8 @@ from config.risk import (
 )
 from src.eda_utils import get_summary, load_eda_dataframe
 from src.evaluate import get_model_metrics
-from src.predict import predict_risk, whatif_simulation
+from src.predict import load_models, predict_risk, whatif_simulation
+from src.preprocess import ALL_FEATURES
 from views.icons import card_heading
 from views.ui_components import (
     COLOR_AMBER,
@@ -591,13 +592,16 @@ def render() -> None:
                 st.caption(f"Nilai Anda berada pada persentil ke-{format_id_num(pctile, 0)} dari {format_id_int(len(series_pop))} data terukur.")
 
             with tab_whatif:
-                # Kurva Risiko Menurut Usia (Partial Dependence untuk profil saat ini)
+                # Kurva Risiko Menurut Usia (batch predict_proba agar instan tanpa hitung ulang SHAP)
                 ages_grid = list(range(20, 86, 5))
-                age_risks = []
+                grid_rows = []
                 for ag in ages_grid:
                     tmp = dict(pdata)
                     tmp["age"] = float(ag)
-                    age_risks.append(predict_risk(tmp, model=pred["model"])["risk_percent"])
+                    grid_rows.append(tmp)
+                df_grid = pd.DataFrame(grid_rows)[ALL_FEATURES]
+                active_clf = load_models()[pred["model"]]
+                age_risks = [round(float(p) * 100.0, 1) for p in active_clf.predict_proba(df_grid)[:, 1]]
                 fig_age_pd = go.Figure()
                 fig_age_pd.add_trace(
                     go.Scatter(

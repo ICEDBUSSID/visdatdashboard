@@ -72,11 +72,9 @@ h1, h2, h3, h4, .ss-heading {
   letter-spacing: -0.02em;
 }
 
-/* ======================== BACKGROUND BERANIMASI BERLAPIS ======================== */
+/* ======================== BACKGROUND BERANIMASI BERLAPIS (GPU-FRIENDLY) ======================== */
 .stApp {
   background: var(--ss-bg) !important;
-  background-size: 220% 220% !important;
-  animation: ssBgMeshShift 48s ease-in-out infinite alternate;
   color: var(--ss-text) !important;
 }
 
@@ -86,6 +84,7 @@ h1, h2, h3, h4, .ss-heading {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 /* Lapisan grid/titik halus bergerak lambat */
@@ -109,70 +108,69 @@ h1, h2, h3, h4, .ss-heading {
   opacity: 0.72;
 }
 
-/* Lapisan 5 Orb / Blob mengambang (hanya transform & opacity) */
+/* Lapisan 7 Orb / Blob mengambang (radial-gradient halus tanpa blur GPU berat) */
 .ss-orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(68px);
-  opacity: 0.28;
+  opacity: 0.42;
   will-change: transform;
 }
 
 .stApp:has(#ss-dark-flag) .ss-orb {
-  opacity: 0.34;
+  opacity: 0.48;
 }
 
 .ss-orb-1 {
-  width: 380px; height: 380px; top: -80px; left: 8%;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.65), transparent 70%);
+  width: 440px; height: 440px; top: -100px; left: 6%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.36) 0%, rgba(20, 184, 166, 0.12) 42%, transparent 72%);
   animation: ssOrbFloatA 22s ease-in-out infinite alternate;
 }
 
 .ss-orb-2 {
-  width: 420px; height: 420px; top: 18%; right: -90px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.55), transparent 70%);
+  width: 480px; height: 480px; top: 14%; right: -100px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.32) 0%, rgba(6, 182, 212, 0.10) 44%, transparent 72%);
   animation: ssOrbFloatB 28s ease-in-out infinite alternate;
 }
 
 .ss-orb-3 {
-  width: 360px; height: 360px; bottom: -90px; left: 24%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.45), transparent 70%);
+  width: 420px; height: 420px; bottom: -100px; left: 22%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(99, 102, 241, 0.09) 42%, transparent 72%);
   animation: ssOrbFloatA 32s ease-in-out infinite alternate-reverse;
 }
 
 .ss-orb-4 {
-  width: 300px; height: 300px; bottom: 12%; right: 18%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.40), transparent 70%);
+  width: 360px; height: 360px; bottom: 10%; right: 16%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.26) 0%, rgba(139, 92, 246, 0.08) 42%, transparent 72%);
   animation: ssOrbFloatB 25s ease-in-out infinite alternate-reverse;
 }
 
 .ss-orb-5 {
-  width: 240px; height: 240px; top: 46%; left: -60px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.28), transparent 70%);
+  width: 300px; height: 300px; top: 44%; left: -70px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.20) 0%, rgba(236, 72, 153, 0.06) 42%, transparent 72%);
   animation: ssOrbFloatA 36s ease-in-out infinite alternate;
 }
 
 .ss-orb-6 {
-  width: 280px; height: 280px; top: 32%; left: 42%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.30), transparent 70%);
+  width: 340px; height: 340px; top: 30%; left: 40%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.07) 42%, transparent 72%);
   animation: ssOrbFloatB 30s ease-in-out infinite alternate;
 }
 
 .ss-orb-7 {
-  width: 220px; height: 220px; bottom: 26%; left: 10%;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.20), transparent 70%);
+  width: 280px; height: 280px; bottom: 24%; left: 8%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.04) 42%, transparent 72%);
   animation: ssOrbFloatA 27s ease-in-out infinite alternate-reverse;
 }
 
-/* Lapisan pita Aurora mengalir */
+/* Lapisan pita Aurora mengalir (tanpa SVG filter blur berat) */
 .ss-bg-aurora {
   position: absolute;
   top: 4%;
   left: -4%;
   width: 108%;
   height: 420px;
-  filter: blur(18px);
   pointer-events: none;
+  will-change: transform;
   animation: ssAuroraDrift 22s ease-in-out infinite alternate;
 }
 
@@ -475,14 +473,12 @@ h1, h2, h3, h4, .ss-heading {
 div[data-testid="stExpander"] {
   position: relative;
   overflow: hidden;
-  background: var(--ss-card) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--ss-card-border) !important;
+  background: linear-gradient(165deg, rgba(8, 36, 49, 0.94) 0%, rgba(5, 24, 34, 0.96) 100%) !important;
+  border: 1px solid rgba(0, 229, 195, 0.24) !important;
   border-radius: var(--ss-radius-card) !important;
-  box-shadow: var(--ss-card-shadow) !important;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
-  animation: ssFadeSlideUp 0.42s ease-out both;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--ss-card-shadow) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  animation: ssFadeSlideUp 0.38s ease-out both;
 }
 
 /* Garis aksen gradient tipis di tepi atas kartu */
