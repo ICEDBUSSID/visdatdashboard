@@ -121,7 +121,7 @@ def render() -> None:
                     ]
                 )
                 style_plotly_fig(fig_donut, height=320, show_legend=False)
-                st.plotly_chart(fig_donut, width="stretch")
+                st.plotly_chart(fig_donut, width="stretch", key="eda_donut")
                 st.caption(
                     f"Data sangat tidak seimbang ({format_id_pct(stroke_pct, 2)} positif stroke), sehingga training "
                     "membutuhkan SMOTE / pembobotan kelas dan evaluasi berbasis ROC-AUC & PR-AUC."
@@ -156,7 +156,7 @@ def render() -> None:
                     labels={"stroke_label": "Status"},
                 )
                 style_plotly_fig(fig_hist, height=280)
-                st.plotly_chart(fig_hist, width="stretch")
+                st.plotly_chart(fig_hist, width="stretch", key="eda_hist")
                 if num_choice == "age":
                     st.caption("Kasus stroke terkonsentrasi tajam pada kelompok usia di atas 55 tahun.")
                 elif num_choice == "avg_glucose_level":
@@ -187,7 +187,7 @@ def render() -> None:
                     labels={"stroke_label": "Status", v_col: v_col},
                 )
                 style_plotly_fig(fig_vio, height=300, show_legend=False)
-                st.plotly_chart(fig_vio, width="stretch")
+                st.plotly_chart(fig_vio, width="stretch", key="eda_vio")
 
         with col_hg:
             with st.container(border=True):
@@ -205,7 +205,7 @@ def render() -> None:
                     labels={"x": "Glukosa (mg/dL)", "y": "Kelompok Usia", "color": "Stroke (%)"},
                 )
                 style_plotly_fig(fig_hg, height=340, show_legend=False)
-                st.plotly_chart(fig_hg, width="stretch")
+                st.plotly_chart(fig_hg, width="stretch", key="eda_hg")
 
         # Baris 3: Tingkat Stroke per Kategori + Heatmap Korelasi
         col_c, col_d = st.columns([1.25, 1])
@@ -240,7 +240,7 @@ def render() -> None:
                 )
                 fig_bar.update_layout(xaxis_title="Persentase Stroke (%)")
                 style_plotly_fig(fig_bar, height=340, show_legend=False)
-                st.plotly_chart(fig_bar, width="stretch")
+                st.plotly_chart(fig_bar, width="stretch", key="eda_bar")
                 top_cat = grouped.iloc[-1]
                 st.caption(
                     f"Kategori dengan tingkat stroke tertinggi pada filter ini adalah **{top_cat[cat_col]}** "
@@ -265,7 +265,7 @@ def render() -> None:
                     zmax=1.0,
                 )
                 style_plotly_fig(fig_heat, height=380, show_legend=False)
-                st.plotly_chart(fig_heat, width="stretch")
+                st.plotly_chart(fig_heat, width="stretch", key="eda_heat")
                 st.caption(
                     "Usia memiliki korelasi positif paling kuat dengan stroke, diikuti hipertensi, penyakit jantung, dan glukosa."
                 )
@@ -305,7 +305,7 @@ def render() -> None:
                 labels={"age": "Usia", "avg_glucose_level": "Glukosa (mg/dL)", "bmi": "BMI", "stroke_label": "Status"},
             )
             style_plotly_fig(fig_sc, height=390)
-            st.plotly_chart(fig_sc, width="stretch")
+            st.plotly_chart(fig_sc, width="stretch", key="eda_sc")
             st.caption("Klik tombol Play di kiri bawah grafik untuk menganimasikan sebaran pasien per kelompok usia (sampel representatif).")
 
         c_sun, c_san = st.columns(2)
@@ -326,7 +326,7 @@ def render() -> None:
                     labels={"rate_pct": "Stroke (%)"},
                 )
                 style_plotly_fig(fig_sun, height=360, show_legend=False)
-                st.plotly_chart(fig_sun, width="stretch")
+                st.plotly_chart(fig_sun, width="stretch", key="eda_sun")
 
         with c_san:
             with st.container(border=True):
@@ -362,7 +362,7 @@ def render() -> None:
                     ]
                 )
                 style_plotly_fig(fig_san, height=360, show_legend=False)
-                st.plotly_chart(fig_san, width="stretch")
+                st.plotly_chart(fig_san, width="stretch", key="eda_san")
 
     with tab_tbl:
         with st.container(border=True):

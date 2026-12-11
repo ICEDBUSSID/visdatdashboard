@@ -462,7 +462,7 @@ def render() -> None:
                 )
                 fig_cmp.update_layout(yaxis_title="Risiko (%)", yaxis_range=[0, max(35, max(vals) + 8)])
                 style_plotly_fig(fig_cmp, height=225, show_legend=False)
-                st.plotly_chart(fig_cmp, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig_cmp, width="stretch", config={"displayModeBar": False}, key="pred_cmp")
 
             # Waterfall / Bar Kontribusi Faktor (SHAP)
             with st.container(border=True):
@@ -490,7 +490,7 @@ def render() -> None:
                     )
                     fig_wf.update_layout(xaxis_title="Dampak SHAP (Log-Odds)")
                     style_plotly_fig(fig_wf, height=230, show_legend=False)
-                    st.plotly_chart(fig_wf, width="stretch", config={"displayModeBar": False})
+                    st.plotly_chart(fig_wf, width="stretch", config={"displayModeBar": False}, key="pred_wf")
 
                 for factor in factors:
                     sign_txt = "↑ Meningkatkan" if factor["direction"] == "meningkatkan" else (
@@ -557,7 +557,7 @@ def render() -> None:
                     polar=dict(bgcolor="rgba(0,0,0,0)", radialaxis=dict(visible=True, range=[0, 1]))
                 )
                 style_plotly_fig(fig_rad_p, height=265)
-                st.plotly_chart(fig_rad_p, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig_rad_p, width="stretch", config={"displayModeBar": False}, key="pred_rad")
 
                 # Penanda Posisi pada Distribusi Populasi
                 pos_metric = st.selectbox(
@@ -588,7 +588,7 @@ def render() -> None:
                     annotation_position="top right",
                 )
                 style_plotly_fig(fig_pos, height=225, show_legend=False)
-                st.plotly_chart(fig_pos, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig_pos, width="stretch", config={"displayModeBar": False}, key="pred_pos")
                 st.caption(f"Nilai Anda berada pada persentil ke-{format_id_num(pctile, 0)} dari {format_id_int(len(series_pop))} data terukur.")
 
             with tab_whatif:
@@ -623,7 +623,7 @@ def render() -> None:
                 )
                 fig_age_pd.update_layout(xaxis_title="Usia (Tahun)", yaxis_title="Estimasi Risiko (%)")
                 style_plotly_fig(fig_age_pd, height=225)
-                st.plotly_chart(fig_age_pd, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig_age_pd, width="stretch", config={"displayModeBar": False}, key="pred_age_pd")
 
                 st.markdown("**Simulasi What-If Interaktif**")
                 wi_glu = st.slider(
@@ -676,7 +676,7 @@ def render() -> None:
                 )
                 fig_wi_live.update_layout(yaxis_title="Risiko (%)")
                 style_plotly_fig(fig_wi_live, height=195, show_legend=False)
-                st.plotly_chart(fig_wi_live, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig_wi_live, width="stretch", config={"displayModeBar": False}, key="pred_wi_live")
 
             with tab_hist:
                 hist_list = st.session_state.get("prediction_history", [])
@@ -697,7 +697,7 @@ def render() -> None:
                     )
                     fig_hist_line.update_layout(yaxis_title="Risiko (%)")
                     style_plotly_fig(fig_hist_line, height=200, show_legend=False)
-                    st.plotly_chart(fig_hist_line, width="stretch", config={"displayModeBar": False})
+                    st.plotly_chart(fig_hist_line, width="stretch", config={"displayModeBar": False}, key="pred_hist_line")
                     st.dataframe(df_hist, hide_index=True, width="stretch")
                     st.caption("Disimpan sementara di memori sesi browser (`st.session_state`), tidak di server.")
 

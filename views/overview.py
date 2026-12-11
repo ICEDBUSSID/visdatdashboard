@@ -330,7 +330,7 @@ def render() -> None:
                 )
             fig_roc.update_layout(xaxis_title="False Positive Rate", yaxis_title="True Positive Rate")
             style_plotly_fig(fig_roc, height=305, show_legend=True, force_dark=True)
-            st.plotly_chart(fig_roc, width="stretch", config={"displayModeBar": False})
+            st.plotly_chart(fig_roc, width="stretch", config={"displayModeBar": False}, key="ov_roc")
 
     # ======================== BARIS KARTU 2 (3 KOLOM) ========================
     c_donut, c_trend, c_imp = st.columns([1.0, 1.15, 1.15], gap="large")
@@ -367,7 +367,7 @@ def render() -> None:
                 margin=dict(l=8, r=8, t=12, b=8),
             )
             style_plotly_fig(fig_donut, height=225, show_legend=True)
-            st.plotly_chart(fig_donut, width="stretch", config={"displayModeBar": False})
+            st.plotly_chart(fig_donut, width="stretch", config={"displayModeBar": False}, key="ov_donut")
             st.caption(
                 f"Ketimpangan kelas ekstrem: hanya {format_id_int(summary['stroke_cases'])} kasus stroke "
                 f"({format_id_pct(summary['stroke_rate_pct'], 2)}) dari {format_id_int(summary['total_patients'])} pasien."
@@ -409,7 +409,7 @@ def render() -> None:
             )
             fig_trend.update_layout(yaxis_title="Stroke (%)")
             style_plotly_fig(fig_trend, height=225, show_legend=False)
-            st.plotly_chart(fig_trend, width="stretch", config={"displayModeBar": False})
+            st.plotly_chart(fig_trend, width="stretch", config={"displayModeBar": False}, key="ov_trend")
             st.caption(f"Sumber: dataset rekam medis {format_id_int(summary['total_patients'])} pasien.")
 
     # --- KARTU 3: Apa yang Memengaruhi Risiko Stroke? ---
@@ -489,7 +489,7 @@ def render() -> None:
                 )
             )
             style_plotly_fig(fig_rad, height=275, show_legend=True)
-            st.plotly_chart(fig_rad, width="stretch", config={"displayModeBar": False})
+            st.plotly_chart(fig_rad, width="stretch", config={"displayModeBar": False}, key="ov_radar")
 
     with c_ins:
         with st.container(border=True, key="card_home_insights"):

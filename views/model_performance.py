@@ -107,7 +107,7 @@ def render() -> None:
             )
         fig_grp.update_layout(barmode="group", yaxis_range=[0, 1.05], yaxis_title="Skor (0–1)")
         style_plotly_fig(fig_grp, height=280)
-        st.plotly_chart(fig_grp, width="stretch")
+        st.plotly_chart(fig_grp, width="stretch", key="mp_grp")
 
     # Tabel Perbandingan 3 Model
     with st.container(border=True):
@@ -157,7 +157,7 @@ def render() -> None:
     # Kurva ROC & Precision-Recall Gabungan
     col_roc, col_pr = st.columns(2)
     with col_roc:
-        with st.container(border=True, key="card_dark_roc"):
+        with st.container(border=True, key="mp_card_dark_roc"):
             st.markdown("#### 📈 ROC Curve Gabungan")
             fig_roc = go.Figure()
             fig_roc.add_trace(
@@ -182,7 +182,7 @@ def render() -> None:
                 )
             fig_roc.update_layout(xaxis_title="False Positive Rate", yaxis_title="True Positive Rate")
             style_plotly_fig(fig_roc, height=360, force_dark=True)
-            st.plotly_chart(fig_roc, width="stretch")
+            st.plotly_chart(fig_roc, width="stretch", key="mp_roc")
             st.caption("Kurva semakin mendekati sudut kiri atas menandakan pemisahan kelas positif yang lebih baik.")
 
     with col_pr:
@@ -201,7 +201,7 @@ def render() -> None:
                 )
             fig_pr.update_layout(xaxis_title="Recall", yaxis_title="Precision")
             style_plotly_fig(fig_pr, height=360)
-            st.plotly_chart(fig_pr, width="stretch")
+            st.plotly_chart(fig_pr, width="stretch", key="mp_pr")
             st.caption("PR-AUC sangat informatif untuk data imbalanced karena berfokus pada kualitas prediksi kelas stroke.")
 
     # Confusion Matrix Ketiga Model (Heatmap Beranotasi Berdampingan)
@@ -228,7 +228,7 @@ def render() -> None:
                 )
                 fig_cm.update_layout(title=m_val["name"].replace("K-Nearest Neighbors (KNN)", "KNN"))
                 style_plotly_fig(fig_cm, height=250, show_legend=False)
-                st.plotly_chart(fig_cm, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig_cm, width="stretch", config={"displayModeBar": False}, key=f"mp_cm_{m_key}")
                 st.caption(f"Threshold {format_id_num(m_val['optimal_threshold'], 3)} · TP={cm['tp']}, FN={cm['fn']}")
 
     # Calibration Curve
@@ -263,7 +263,7 @@ def render() -> None:
             yaxis_title="Proporsi Kasus Aktual",
         )
         style_plotly_fig(fig_cal, height=340)
-        st.plotly_chart(fig_cal, width="stretch")
+        st.plotly_chart(fig_cal, width="stretch", key="mp_cal")
         st.caption(
             "Garis yang mendekati diagonal menunjukkan estimasi persentase risiko selaras dengan kejadian nyata."
         )
@@ -293,11 +293,11 @@ def render() -> None:
             )
             fig_fi.update_layout(xaxis_title="Skor Importance")
             style_plotly_fig(fig_fi, height=340, show_legend=False)
-            st.plotly_chart(fig_fi, width="stretch")
+            st.plotly_chart(fig_fi, width="stretch", key="mp_fi")
             st.caption("Menunjukkan seberapa sering/berpengaruh tiap fitur dalam pembentukan pohon keputusan.")
 
     with col_shap:
-        with st.container(border=True, key="card_dark_shap"):
+        with st.container(border=True, key="mp_card_dark_shap"):
             st.markdown("#### 🧠 SHAP Summary Plot (XGBoost)")
             beeswarm = charts.get("shap_summary", {}).get("beeswarm_top10", [])
             fig_shap = go.Figure()
@@ -330,7 +330,7 @@ def render() -> None:
                 ),
             )
             style_plotly_fig(fig_shap, height=380, show_legend=False, force_dark=True)
-            st.plotly_chart(fig_shap, width="stretch")
+            st.plotly_chart(fig_shap, width="stretch", key="mp_shap")
             st.caption(
                 "Titik ke kanan mendorong risiko naik; warna merah menandakan nilai fitur tinggi (mis. usia lanjut / glukosa tinggi)."
             )

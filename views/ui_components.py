@@ -172,7 +172,10 @@ def _render_background_layers(fx_mode: str) -> None:
 
 
 def _inject_optional_particle_canvas(fx_mode: str, dark_mode: bool) -> None:
-    """Menyisipkan canvas jaringan partikel interaktif (56 titik multi-warna) dengan fallback senyap."""
+    """Menyisipkan canvas jaringan partikel interaktif sekali per sesi dengan fallback senyap."""
+    if st.session_state.get("_particle_canvas_injected"):
+        return
+    st.session_state["_particle_canvas_injected"] = True
     try:
         dark_js = "true" if dark_mode else "false"
         components.html(
@@ -398,7 +401,7 @@ def render_topbar() -> None:
     tgl_str = f"{hari_map[wib_now.weekday()]}, {wib_now.day} {bulan_map[wib_now.month]} · {wib_now.strftime('%H:%M')} WIB"
 
     page_key = st.session_state.get("current_page_key", "overview")
-    with st.container(key="topbar"):
+    with st.container(key=f"topbar_{page_key}"):
         c_search, c_pills, c_bell, c_logo = st.columns(
             [1.1, 2.35, 0.36, 0.34], vertical_alignment="center"
         )
@@ -543,7 +546,6 @@ def style_plotly_fig(
         height=height,
         margin=dict(l=16, r=16, t=36, b=18),
         showlegend=show_legend,
-        transition=dict(duration=450, easing="cubic-in-out"),
         legend=dict(
             bgcolor="rgba(0,0,0,0)",
             font=dict(color=axis_color, size=11),
